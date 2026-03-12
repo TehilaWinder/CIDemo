@@ -13,11 +13,13 @@ pipeline {
                 // כאן בדרך כלל מריצים פקודות כמו npm install
             }
         }
-        stage('Test') {
-            steps {
-                echo 'Running tests...'
-            }
-        }
+       stage('Test') {
+    steps {
+        echo 'Testing if files exist...'
+        // פקודה שבודקת אם קובץ קיים (בווינדוס)
+        bat 'dir' 
+    }
+}
         stage('Deploy') {
             steps {
                 echo 'Deploying to server...'
